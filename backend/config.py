@@ -1,5 +1,5 @@
-CLIENT_ID = 'lx2ryxdx2k2kljxuyi3y1yvxge78pe'
-APP_SECRET = '9tftxdoccaspb22dp2jkyjp864fhen'
+CLIENT_ID = 'twitch client id'
+APP_SECRET = 'twitch bot secret'
 TARGET_CHANNEL = 'AccountName'
 VLC_PATH = r"VLC_PATH"  # Ex: r"C:\Program Files\VideoLAN\VLC\vlc.exe"
 NODE_PATH = r"NODE_PATH"  # Ex: r"C:\Program Files\nodejs\node.exe"

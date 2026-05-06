@@ -109,6 +109,7 @@ On first run, a browser window will open for Twitch OAuth authentication.
 
 | Command | Description |
 |---|---|
+| `!play <name or URL>` | Adds a song to the priority queue |
 | `!currentsong` | Shows the currently playing song |
 | `!queue` | Shows the next song in queue |
 | `!uptime` | Shows how long the stream has been live |
@@ -120,7 +121,6 @@ On first run, a browser window will open for Twitch OAuth authentication.
 
 | Command | Description |
 |---|---|
-| `!play <name or URL>` | Adds a song to the priority queue |
 | `!skip` | Skips the current song |
 | `!remove <position>` | Removes a song from the queue by position |
 | `!s2 @username` | Checks if a Twitch user is live and what they are playing |

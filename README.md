@@ -67,6 +67,8 @@ YOUTUBE_COOKIES_FROM_BROWSER = None
 YOUTUBE_COOKIES_FILE = "./cookies.txt"                 # optional, for age-restricted videos
 
 OWNER_USER = "your_twitch_username"
+
+You will use your account as a chat bot, creating and receiving automated messages. Your account will not be affected when you start a live stream.
 ```
 
 ### Configuration fields

@@ -42,7 +42,7 @@ async def play_command(cmd: ChatCommand):
         url = f"https://www.youtube.com/watch?v={info['id']}"
         title = info.get("title", "Desconhecida")
 
-        player.priority_queue.append({"url": url, "title": title})
+        player.priority_queue.append({"url": url, "title": title, "from_priority": True})
         player.start_player_loop()
 
         await cmd.reply(f"➕ {title}")

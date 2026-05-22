@@ -142,6 +142,7 @@ async def _fill_queue_from(seed_url):
 
 async def play_next():
     global last_played_url, skip_requested, current_song_title, current_song_url
+    last_auto_url = None 
 
     while True:
         skip_requested = False
@@ -162,6 +163,10 @@ async def play_next():
         played_videos.append(vid)
         queued_videos.discard(vid)
         last_played_url = url
+
+        came_from_priority = item.get("from_priority", False)
+        if not came_from_priority:
+            last_auto_url = url
 
         if vid:
             recent_seeds.append(vid)
@@ -194,10 +199,13 @@ async def play_next():
             ytdlp_proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
             vlc_proc = subprocess.Popen(
                 [config.VLC_PATH, "-", "--play-and-exit",
-                 "--volume=128",
-                 "--audio-filter=normvol",
+                 "--qt-start-minimized",
+                 "--volume=50",
+                 "--audio-filter=normvol, equalizer",
                  "--norm-max-level=1.5",
-                 "--norm-buff-size=32"],
+                 "--norm-buff-size=64",
+                 "--equalizer-preamp=3",
+                 "--equalizer-bands=6 4 3 4 3 0 0 0 0 0"],
                 stdin=ytdlp_proc.stdout,
                 stderr=subprocess.DEVNULL,
             )
